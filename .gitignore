@@ -1,4 +1,6 @@
 node_modules/
 .auto/
+dist/
+*.tgz
 *.log
 .DS_Store

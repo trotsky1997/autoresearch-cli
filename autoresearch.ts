@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * autoresearch — standalone contract CLI for the autonomous experiment loop.
  *

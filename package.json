@@ -13,15 +13,13 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=23.6"
+    "node": ">=18"
   },
   "bin": {
-    "autoresearch": "./autoresearch.ts"
+    "autoresearch": "./dist/autoresearch.js"
   },
   "files": [
-    "autoresearch.ts",
-    "core",
-    "hooks",
+    "dist",
     "templates",
     "finalize",
     "skill",
@@ -31,9 +29,16 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "autoresearch": "node autoresearch.ts",
-    "prepublishOnly": "node --test test/*.test.mjs"
+    "build": "node build.mjs",
+    "prepublishOnly": "node --test test/*.test.mjs && node build.mjs"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.0": true
   }
 }
