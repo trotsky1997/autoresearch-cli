@@ -32,8 +32,9 @@ can't be trusted to do by hand impossible to get wrong.
 npm install -g autoresearch-cli   # provides the `autoresearch` binary
 ```
 
-Requires Node ≥ 22. Or run from source:
-`node --experimental-strip-types autoresearch.ts <cmd>`.
+Requires Node ≥ 23.6 (the CLI ships as TypeScript and relies on Node's
+built-in type stripping, on by default since 23.6). Or run from source:
+`node autoresearch.ts <cmd>`.
 
 Then copy the `hooks` block from `templates/claude-settings.json` into your
 project's `.claude/settings.json`.

@@ -13,7 +13,7 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=23.6"
   },
   "bin": {
     "autoresearch": "./autoresearch.ts"
@@ -24,11 +24,16 @@
     "hooks",
     "templates",
     "finalize",
+    "skill",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --experimental-strip-types --test test/*.test.mjs",
-    "autoresearch": "node --experimental-strip-types autoresearch.ts"
+    "test": "node --test test/*.test.mjs",
+    "autoresearch": "node autoresearch.ts",
+    "prepublishOnly": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
