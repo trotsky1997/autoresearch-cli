@@ -1,0 +1,27 @@
+name: publish
+
+# Publish to npm when a GitHub Release is published, or run manually.
+# Requires repo secret NPM_TOKEN — a granular access token with
+# "Read and write" on packages AND "Bypass 2FA" enabled (CI cannot enter OTP).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: node --test test/*.test.mjs
+      - run: node build.mjs
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
