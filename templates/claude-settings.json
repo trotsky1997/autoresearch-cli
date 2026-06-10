@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": [
+    "Autoresearch lifecycle hooks for Claude Code (hooks-own).",
+    "Copy the `hooks` block into your project's .claude/settings.json.",
+    "Requires the `autoresearch` binary on PATH (npm i -g autoresearch-cli).",
+    "If running from source instead, replace `autoresearch` with",
+    "`node --experimental-strip-types /path/to/autoresearch-cli/autoresearch.ts`.",
+    "",
+    "permissions.defaultMode=acceptEdits keeps the loop no-human-in-the-loop:",
+    "the agent runs the contract CLI without per-call prompts."
+  ],
+  "permissions": {
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "autoresearch hook stop --cwd \"$CLAUDE_PROJECT_DIR\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "autoresearch hook sessionstart --cwd \"$CLAUDE_PROJECT_DIR\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto|manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "autoresearch hook precompact --cwd \"$CLAUDE_PROJECT_DIR\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

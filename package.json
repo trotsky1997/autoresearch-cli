@@ -1,0 +1,34 @@
+{
+  "name": "autoresearch-cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Standalone contract CLI for autonomous, no-human-in-the-loop optimization research on Claude Code. Frame a need, loop (hypothesis → measure → keep/discard), deliver reviewable branches.",
+  "keywords": [
+    "autoresearch",
+    "claude-code",
+    "autonomous-agent",
+    "optimization",
+    "benchmark",
+    "experiment-loop"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "autoresearch": "./autoresearch.ts"
+  },
+  "files": [
+    "autoresearch.ts",
+    "core",
+    "hooks",
+    "templates",
+    "finalize",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "autoresearch": "node --experimental-strip-types autoresearch.ts"
+  }
+}
