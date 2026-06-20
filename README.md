@@ -36,6 +36,18 @@ Requires Node ≥ 18. The published package ships a compiled bundle
 (`dist/autoresearch.js`); the source is TypeScript and runs directly on
 Node ≥ 23.6 via `node autoresearch.ts <cmd>` for development.
 
+Install the agent skill as well if your environment supports Codex skills:
+
+```bash
+npx skills add https://github.com/trotsky1997/autoresearch-cli/tree/main/skill --skill autoresearch
+```
+
+You can preview the skill discovered from the repository before installing it:
+
+```bash
+npx skills add https://github.com/trotsky1997/autoresearch-cli/tree/main/skill --list
+```
+
 Then copy the `hooks` block from `templates/claude-settings.json` into your
 project's `.claude/settings.json`.
 
